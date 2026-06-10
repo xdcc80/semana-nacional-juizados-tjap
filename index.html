@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panorama dos Idosos nos Juizados do TJAP — III Semana Nacional dos JE 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;color:#1a1a2e}
+
+.page{max-width:1120px;margin:0 auto;padding:18px}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#002244 0%,#003d7a 100%);color:#fff;border-radius:12px;padding:24px 32px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.header-left h1{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.2px}
+.header-left p{font-size:13px;color:#99c0e8;margin-top:6px}
+.header-badges{display:flex;gap:10px;flex-shrink:0}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 16px;text-align:center;min-width:100px}
+.badge .bnum{font-size:26px;font-weight:700;color:#4fc3f7;display:block;line-height:1}
+.badge .blbl{font-size:10px;color:#99c0e8;margin-top:3px;line-height:1.3}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.stat.s1{background:#003366;color:#fff}
+.stat.s2{background:#0a7a5a;color:#fff}
+.stat.s3{background:#7a3000;color:#fff}
+.stat.s4{background:#6b1a1a;color:#fff}
+.stat .ico{position:absolute;right:12px;top:12px;font-size:26px;opacity:.2}
+.stat .num{font-size:32px;font-weight:700;line-height:1.1}
+.stat .lbl{font-size:11px;opacity:.85;margin-top:4px;line-height:1.4}
+.stat .sub{font-size:10px;opacity:.65;margin-top:5px}
+
+/* MAIN GRID */
+.main-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:#fff;border-radius:10px;padding:16px;border:1px solid #dde6f0}
+.card-title{font-size:12px;font-weight:700;color:#003366;text-transform:uppercase;letter-spacing:.5px;margin-bottom:11px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* BARRA HORIZONTAL */
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bar-lbl{font-size:11px;color:#444;min-width:128px;line-height:1.3}
+.bar-track{flex:1;background:#eef3f8;border-radius:4px;height:14px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px}
+.bar-val{font-size:9px;font-weight:700;color:#fff}
+
+/* MÉTRICAS */
+.metric{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eef3f8}
+.metric:last-child{border-bottom:none}
+.metric-name{font-size:11px;color:#555;line-height:1.3}
+.metric-val{font-size:15px;font-weight:700;color:#003366;white-space:nowrap;margin-left:8px}
+.mbadge{font-size:11px;font-weight:600;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.bg{background:#e0f5ea;color:#0a5c30}
+.by{background:#fff8e0;color:#7a5500}
+.br{background:#fde8e8;color:#9b1c1c}
+
+/* SEMÁFORO */
+.sema-row{display:flex;gap:7px;margin-top:8px}
+.sema{flex:1;border-radius:7px;padding:9px 7px;text-align:center}
+.sema .sp{font-size:18px;font-weight:700;display:block;line-height:1}
+.sema .sl{font-size:9px;margin-top:3px;line-height:1.3}
+.sv{background:#e0f5ea;color:#0a5c30}
+.sa{background:#fff8e0;color:#7a5500}
+.sm{background:#fde8e8;color:#9b1c1c}
+
+/* FAIXA ETÁRIA VISUAL */
+.faixa-bar{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.faixa-seg{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.faixa-legend{display:flex;gap:12px;flex-wrap:wrap}
+.fleg{display:flex;align-items:center;gap:5px;font-size:11px;color:#555}
+.fleg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* SÉRIE HISTÓRICA */
+.hist-bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin:24px 0 8px;padding-top:16px}
+.hbar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hbar{background:#003366;border-radius:3px 3px 0 0;width:100%;min-height:4px;transition:height .3s}
+.hbar.cur{background:#0a7a5a}
+.hbar-lbl{font-size:9px;color:#888;text-align:center;margin-top:6px}
+.hbar-val{font-size:10px;font-weight:700;color:#003366;text-align:center;order:-1;margin-bottom:8px}
+
+/* POLO */
+.polo-row{display:flex;gap:7px;margin-top:8px}
+.polo-item{flex:1;border-radius:7px;padding:9px 8px;text-align:center}
+.polo-item .pnum{font-size:17px;font-weight:700;display:block}
+.polo-item .plbl{font-size:9px;margin-top:2px;line-height:1.3}
+.pa{background:#e6f0ff;color:#003366}
+.pp{background:#fff3e0;color:#7a3000}
+.pv{background:#fde8e8;color:#9b1c1c}
+
+/* DESTAQUE LONGEVO */
+.wide-card{background:#fff;border-radius:10px;padding:16px 20px;border:1px solid #dde6f0;margin-bottom:12px}
+.longevo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.person-card{border-radius:8px;padding:12px 14px}
+.person-card.active{background:#e8f5e9;border:1px solid #a5d6a7}
+.person-card.hist{background:#e6f0ff;border:1px solid #90caf9}
+.person-name{font-size:14px;font-weight:700;color:#1a1a2e}
+.person-age{font-size:28px;font-weight:700;line-height:1;margin:4px 0}
+.person-age.active{color:#0a5c30}
+.person-age.hist{color:#003366}
+.person-detail{font-size:11px;color:#555;margin-top:3px;line-height:1.5}
+
+/* VARAS */
+.vara-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vara-rank{font-size:11px;font-weight:700;color:#fff;background:#003366;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vara-name{font-size:11px;color:#444;flex:1;line-height:1.3}
+.vara-val{font-size:12px;font-weight:700;color:#003366;white-space:nowrap}
+.vara-bar{height:4px;background:#003366;border-radius:2px;margin-top:2px;opacity:.3}
+
+/* FLUXO */
+.flow{background:#002244;border-radius:10px;padding:16px 20px;margin-bottom:12px;color:#fff}
+.flow-title{font-size:12px;font-weight:700;color:#4fc3f7;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.flow-steps{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fstep{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 12px;text-align:center;flex:1;min-width:90px}
+.fnum{font-size:20px;font-weight:700;color:#4fc3f7;display:block;line-height:1}
+.fico{font-size:18px;opacity:.7;display:block;margin-bottom:2px}
+.flbl{font-size:10px;color:#99c0e8;line-height:1.3}
+.farr{color:rgba(255,255,255,.3);font-size:18px;flex-shrink:0}
+
+/* FOOTER */
+.footer{display:flex;justify-content:space-between;align-items:center;background:#1a2a44;color:#99c0e8;border-radius:10px;padding:12px 20px;font-size:10px}
+.footer strong{color:#fff}
+.footer-right{text-align:right}
+
+/* CRIMES */
+.crime-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef3f8}
+.crime-item:last-child{border-bottom:none}
+.crime-cod{font-size:10px;font-weight:700;background:#fde8e8;color:#9b1c1c;padding:2px 6px;border-radius:4px;flex-shrink:0}
+.crime-desc{font-size:11px;color:#444;flex:1;line-height:1.3}
+.crime-num{font-size:14px;font-weight:700;color:#9b1c1c;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Panorama dos Idosos<br>nos Juizados Especiais do TJAP</h1>
+    <p>III Semana Nacional dos Juizados Especiais · CNJ/TJAP · 10 de junho de 2026 · 12h30 · Zoom<br>
+       Fonte: Base Processual Unificada (BPU) — PJe, Tucujuris e SEEU · Dados: jun/2026</p>
+  </div>
+  <div class="header-badges">
+    <div class="badge">
+      <span class="bnum">60+</span>
+      <span class="blbl">anos<br>Estatuto do Idoso<br>Lei 10.741/2003</span>
+    </div>
+    <div class="badge">
+      <span class="bnum">JE</span>
+      <span class="blbl">Juizado<br>Especial<br>TJAP</span>
+    </div>
+    <div class="badge">
+      <span class="bnum">2026</span>
+      <span class="blbl">Dados<br>referência<br>jun/2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stats-row">
+  <div class="stat s1">
+    <span class="ico">⚖</span>
+    <div class="num">111.897</div>
+    <div class="lbl">processos com idosos<br>nos Juizados (histórico total)</div>
+    <div class="sub">pendentes + baixados + suspensos</div>
+  </div>
+  <div class="stat s2">
+    <span class="ico">✓</span>
+    <div class="num">102,13%</div>
+    <div class="lbl">IAD — Índice de Atendimento<br>à Demanda (2026)</div>
+    <div class="sub">3.170 baixados ÷ 3.104 novos</div>
+  </div>
+  <div class="stat s3">
+    <span class="ico">🤝</span>
+    <div class="num">14,05%</div>
+    <div class="lbl">taxa de conciliação<br>nos processos baixados</div>
+    <div class="sub">7.387 processos resolvidos por acordo</div>
+  </div>
+  <div class="stat s4">
+    <span class="ico">⏱</span>
+    <div class="num">50.901</div>
+    <div class="lbl">processos pendentes<br>com idosos hoje</div>
+    <div class="sub">43.971 acima de 15 meses (Res. 520/2023)</div>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main-grid">
+
+  <!-- PERFIL -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#003366"></span>Perfil dos idosos</div>
+
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:5px">Faixa etária (processos pendentes)</div>
+    <div class="faixa-bar">
+      <div class="faixa-seg" style="width:68.06%;background:#003366">68,1%</div>
+      <div class="faixa-seg" style="width:26.05%;background:#0a7a5a">26,1%</div>
+      <div class="faixa-seg" style="width:5.89%;background:#ba7517">5,9%</div>
+    </div>
+    <div class="faixa-legend">
+      <div class="fleg"><div class="fleg-dot" style="background:#003366"></div>60–69 anos (35.276)</div>
+      <div class="fleg"><div class="fleg-dot" style="background:#0a7a5a"></div>70–79 anos (13.499)</div>
+      <div class="fleg"><div class="fleg-dot" style="background:#ba7517"></div>80+ anos (3.053)</div>
+    </div>
+
+    <div style="border-top:1px solid #eef3f8;margin:10px 0 8px"></div>
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:6px">Polo processual (pendentes)</div>
+    <div class="polo-row">
+      <div class="polo-item pa">
+        <span class="pnum">39.456</span>
+        <p class="plbl">Autor<br>77,5%</p>
+      </div>
+      <div class="polo-item pp">
+        <span class="pnum">10.630</span>
+        <p class="plbl">Réu<br>20,9%</p>
+      </div>
+      <div class="polo-item pv">
+        <span class="pnum">2.183</span>
+        <p class="plbl">Vítima<br>4,3%</p>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #eef3f8;margin:10px 0 6px"></div>
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:4px">Sexo</div>
+    <div style="display:flex;height:12px;border-radius:4px;overflow:hidden;margin-bottom:4px">
+      <div style="width:51.7%;background:#003366"></div>
+      <div style="width:48.2%;background:#c44569"></div>
+    </div>
+    <div style="display:flex;gap:12px">
+      <div style="font-size:11px;color:#555">🔵 Masculino: <strong>51,7%</strong></div>
+      <div style="font-size:11px;color:#555">🔴 Feminino: <strong>48,2%</strong></div>
+    </div>
+  </div>
+
+  <!-- DEMANDAS -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#0a7a5a"></span>Principais demandas (histórico)</div>
+
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:6px">Top 5 assuntos</div>
+    <div class="bar-row">
+      <span class="bar-lbl">Fornecimento de Energia El.</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:#003366"><span class="bar-val">8,93%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Competência dos JE</span>
+      <div class="bar-track"><div class="bar-fill" style="width:61%;background:#1a4d99"><span class="bar-val">5,44%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Indeniz. por Dano Moral</span>
+      <div class="bar-track"><div class="bar-fill" style="width:59%;background:#1a4d99"><span class="bar-val">5,27%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Bancários</span>
+      <div class="bar-track"><div class="bar-fill" style="width:52%;background:#2a6bc9"><span class="bar-val">4,62%</span></div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Sist. Remuneratório e Ben.</span>
+      <div class="bar-track"><div class="bar-fill" style="width:38%;background:#2a6bc9"><span class="bar-val">3,39%</span></div></div>
+    </div>
+
+    <div style="border-top:1px solid #eef3f8;margin:10px 0 6px"></div>
+    <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:5px">Crimes específicos contra idoso</div>
+    <div class="crime-item">
+      <span class="crime-cod">3659</span>
+      <span class="crime-desc">Crimes Previstos no Estatuto do Idoso</span>
+      <span class="crime-num">61</span>
+    </div>
+    <div class="crime-item">
+      <span class="crime-cod">10951</span>
+      <span class="crime-desc">Crime / Contravenção contra Idoso</span>
+      <span class="crime-num">30</span>
+    </div>
+    <div style="font-size:10px;color:#888;margin-top:6px;text-align:right">Total: <strong>91 processos</strong></div>
+  </div>
+
+  <!-- DESEMPENHO -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#ba7517"></span>Desempenho</div>
+
+    <div class="metric">
+      <span class="metric-name">IAD — Índice de Atendimento à Demanda (2026)</span>
+      <span class="mbadge bg">102,13%</span>
+    </div>
+    <div class="metric">
+      <span class="metric-name">Casos novos com idosos (2026)</span>
+      <span class="metric-val">3.104</span>
+    </div>
+    <div class="metric">
+      <span class="metric-name">Casos baixados com idosos (2026)</span>
+      <span class="metric-val">3.170</span>
+    </div>
+    <div class="metric">
+      <span class="metric-name">Taxa de conciliação / acordo</span>
+      <span class="mbadge bg">14,05%</span>
+    </div>
+
+    <div style="font-size:11px;color:#888;font-weight:600;margin:10px 0 5px">Semáforo de prazo — pendentes (Res. 520/2023)</div>
+    <div style="font-size:10px;color:#888;margin-bottom:5px">Prazo-meta: 15 meses (450 dias)</div>
+    <div class="sema-row">
+      <div class="sema sv">
+        <span class="sp">8,87%</span>
+        <p class="sl">🟢 Verde<br>até 10 meses</p>
+      </div>
+      <div class="sema sa">
+        <span class="sp">4,71%</span>
+        <p class="sl">🟡 Amarelo<br>10 a 15 meses</p>
+      </div>
+      <div class="sema sm">
+        <span class="sp">86,42%</span>
+        <p class="sl">🔴 Vermelho<br>acima de 15 m.</p>
+      </div>
+    </div>
+    <div style="font-size:10px;color:#9b1c1c;margin-top:6px;background:#fde8e8;padding:5px 8px;border-radius:5px">
+      43.971 processos pendentes ultrapassaram o prazo da Res. CNJ 520/2023
+    </div>
+  </div>
+
+</div>
+
+<!-- SÉRIE HISTÓRICA + VARAS -->
+<div class="main-grid" style="grid-template-columns:1fr 1fr">
+
+  <!-- SÉRIE HISTÓRICA -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#6b1a1a"></span>Série histórica — casos novos com idosos<br></div>
+    <div class="hist-bars">
+      <div class="hbar-wrap">
+        <div class="hbar-val">10.321</div>
+        <div class="hbar" style="height:52px"></div>
+        <div class="hbar-lbl">2022</div>
+      </div>
+      <div class="hbar-wrap">
+        <div class="hbar-val">11.323</div>
+        <div class="hbar" style="height:60px"></div>
+        <div class="hbar-lbl">2023</div>
+      </div>
+      <div class="hbar-wrap">
+        <div class="hbar-val">8.014</div>
+        <div class="hbar" style="height:42px"></div>
+        <div class="hbar-lbl">2024</div>
+      </div>
+      <div class="hbar-wrap">
+        <div class="hbar-val">7.714</div>
+        <div class="hbar" style="height:40px"></div>
+        <div class="hbar-lbl">2025</div>
+      </div>
+      <div class="hbar-wrap">
+        <div class="hbar-val">3.104</div>
+        <div class="hbar cur" style="height:16px"></div>
+        <div class="hbar-lbl">2026*</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:#888;margin-top:4px">* 2026 até jun/2026 · Pico histórico: 2023 com 11.323 casos novos</div>
+  </div>
+
+  <!-- TOP 5 VARAS -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#8b1a4a"></span>Top 5 unidades — processos pendentes com idosos</div>
+    <div class="vara-row">
+      <div class="vara-rank">1</div>
+      <div style="flex:1">
+        <div class="vara-name">JE Criminal de Macapá</div>
+        <div class="vara-bar" style="width:100%"></div>
+      </div>
+      <div class="vara-val">2.743</div>
+    </div>
+    <div class="vara-row">
+      <div class="vara-rank">2</div>
+      <div style="flex:1">
+        <div class="vara-name">1º JE de Fazenda Pública</div>
+        <div class="vara-bar" style="width:98%"></div>
+      </div>
+      <div class="vara-val">2.690</div>
+    </div>
+    <div class="vara-row">
+      <div class="vara-rank">3</div>
+      <div style="flex:1">
+        <div class="vara-name">5º JE Cível Zona Norte Macapá</div>
+        <div class="vara-bar" style="width:97%"></div>
+      </div>
+      <div class="vara-val">2.671</div>
+    </div>
+    <div class="vara-row">
+      <div class="vara-rank">4</div>
+      <div style="flex:1">
+        <div class="vara-name">2º JE de Fazenda Pública</div>
+        <div class="vara-bar" style="width:84%"></div>
+      </div>
+      <div class="vara-val">2.318</div>
+    </div>
+    <div class="vara-row">
+      <div class="vara-rank">5</div>
+      <div style="flex:1">
+        <div class="vara-name">6º JE Cível Zona Sul Macapá</div>
+        <div class="vara-bar" style="width:81%"></div>
+      </div>
+      <div class="vara-val">2.218</div>
+    </div>
+    <div style="font-size:10px;color:#888;margin-top:6px">Total de 81 unidades judiciárias com processos de idosos no JE</div>
+  </div>
+
+</div>
+
+<!-- LONGEVOS -->
+<div class="wide-card">
+  <div class="card-title" style="color:#003366"><span class="dot" style="background:#ba7517"></span>Destaques — os idosos mais longevos atendidos pelos Juizados do TJAP</div>
+  <div class="longevo-grid">
+    <div class="person-card active">
+      <div style="font-size:10px;font-weight:700;color:#0a5c30;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">🟢 Processo ativo hoje</div>
+      <div class="person-name">Francisco Batista de Carvalho</div>
+      <div class="person-age active">115 anos</div>
+      <div class="person-detail">
+        Nascido em 11/05/1911 · Autor<br>
+        2º JE Cível Central de Macapá<br>
+        Proc. JE Cível · Autuado: 18/03/2023<br>
+        <strong>O idoso mais longevo com processo pendente ativo hoje nos Juizados do TJAP</strong>
+      </div>
+    </div>
+    <div class="person-card hist">
+      <div style="font-size:10px;font-weight:700;color:#003366;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">🔵 Histórico completo</div>
+      <div class="person-name">Catarina Das Neves</div>
+      <div class="person-age hist">110 anos na autuação</div>
+      <div class="person-detail">
+        Nascida em 02/05/1911 · Autora<br>
+        5º JE Cível Zona Norte de Macapá<br>
+        Proc. JE Cível · Autuada em: 27/09/2021<br>
+        <strong>Buscou o Judiciário aos 110 anos. O idoso mais longevo já atendido no histórico dos Juizados do TJAP</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLUXO -->
+<div class="flow">
+  <p class="flow-title">Como o idoso é atendido nos Juizados Especiais do TJAP</p>
+  <div class="flow-steps">
+    <div class="fstep"><span class="fico">📋</span><span class="fnum">1</span><p class="flbl">Distribuição<br>do processo</p></div>
+    <span class="farr">→</span>
+    <div class="fstep"><span class="fico">⭐</span><span class="fnum">2</span><p class="flbl">Prioridade legal<br>garantida (CPC art. 1048)</p></div>
+    <span class="farr">→</span>
+    <div class="fstep"><span class="fico">🤝</span><span class="fnum">3</span><p class="flbl">Tentativa de<br>conciliação</p></div>
+    <span class="farr">→</span>
+    <div class="fstep"><span class="fico">⚖</span><span class="fnum">4</span><p class="flbl">Instrução e<br>sentença</p></div>
+    <span class="farr">→</span>
+    <div class="fstep" style="background:rgba(79,195,247,.15);border-color:rgba(79,195,247,.4)"><span class="fico">✅</span><span class="fnum">5</span><p class="flbl">Resolução em<br>até 15 meses<br>(Res. 520/2023)</p></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <strong>TJAP — Tribunal de Justiça do Estado do Amapá</strong><br>
+    Comitê Gestor da Política Judiciária sobre Pessoas Idosas · Resolução CNJ nº 520/2023<br>
+    Fonte: Base Processual Unificada (BPU) — PJe, Tucujuris e SEEU
+  </div>
+  <div class="footer-right">
+    <strong>III Semana Nacional dos Juizados Especiais</strong><br>
+    10 de junho de 2026 · 12h30 · Zoom<br>
+    Núcleo de TI · CGJ/TJAP
+  </div>
+</div>
+
+</div>
+</body>
+</html>
